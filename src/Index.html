@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="pt-BR"><head><base target="_top"><meta charset="utf-8"><?!= include_('Styles') ?></head>
+<body><header><div class="shell brand"><img id="logo" alt="Marca institucional" hidden><strong id="brand">Portal de recursos</strong></div></header>
+<section class="hero"><div class="shell"><p class="eyebrow">ACERVO DIGITAL</p><h1 id="title">Portal de recursos</h1><p id="subtitle">Documentos, materiais e acervo digital</p></div></section>
+<main class="shell"><section class="filters" aria-label="Pesquisa e filtros"><div><label for="search">Pesquisar recursos</label><input id="search" type="search" placeholder="Título, descrição ou categoria"></div><div id="filters" class="dynamic"></div><button id="clear" type="button">Limpar</button></section>
+<nav id="crumbs" aria-label="Navegação" hidden></nav><div class="results"><h2 id="resultsTitle" tabindex="-1">Recursos disponíveis</h2><span id="count" aria-live="polite"></span></div><p id="status" role="status">Carregando…</p><div class="cards" id="cards"></div></main><footer><div class="shell" id="footer">Portal institucional</div></footer><?!= include_('Scripts') ?></body></html>
