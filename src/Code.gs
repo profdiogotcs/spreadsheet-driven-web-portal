@@ -1,4 +1,4 @@
-/** Spreadsheet-Driven Web Portal v0.1.0 — leitura apenas. */
+/** Spreadsheet-Driven Web Portal v0.2.0 — leitura apenas. */
 const HEADERS = ["ID","Título","Link","Tipo","Status","ID pai","Categoria","Subcategoria","Ano","Data inicial","Data final","Descrição","ID capa","Ordem","Destaque","Observações internas"];
 const DEFAULTS = {"titulo":"Portal de recursos","subtitulo":"Documentos, materiais e acervo digital","rodape":"Portal institucional","cor_primaria":"#244A73","cor_secundaria":"#367EAE","cor_fundo":"#F3F6FA","logo_id":""};
 function str_(v){return String(v==null?'':v).trim();}
@@ -53,7 +53,29 @@ function inHierarchy_(file,album,rows){
  while(it.hasNext()){let folder=it.next(),seen=new Set();for(let d=0;d<12;d++){const fid=folder.getId();if(seen.has(fid)||!publicReader_(folder))break;if(fid===album.target.id)return true;seen.add(fid);const child=folders.get(fid),parent=rows.find(a=>a.id===child?.parentId&&a.target?.folder);if(!parent)break;const ps=folder.getParents();let next=null;while(ps.hasNext()){const f=ps.next();if(f.getId()===parent.target.id){next=f;break;}}if(!next)break;folder=next;}}return false;
 }
 
-function doGet(){return HtmlService.createTemplateFromFile('Index').evaluate().setTitle('Portal de recursos').addMetaTag('viewport','width=device-width, initial-scale=1');}
+function doGet(e){
+ const p=(e&&e.parameter)||{};
+ if(Object.prototype.hasOwnProperty.call(p,'api'))return publicApi_(p);
+ return HtmlService.createTemplateFromFile('Index').evaluate().setTitle('Portal de recursos').addMetaTag('viewport','width=device-width, initial-scale=1');
+}
+
+/** API opt-in, somente leitura, destinada EXCLUSIVAMENTE a catálogos públicos. */
+function publicApi_(p){
+ let body;
+ try{
+  if(PropertiesService.getScriptProperties().getProperty('PUBLIC_API_ENABLED')!=='true'){
+   body={ok:false,error:'API pública desabilitada'};
+  }else if(p.api==='catalog'){
+   body={ok:true,data:getCatalog()};
+  }else if(p.api==='media'&&id_(p.id)){
+   const data=getResourceMedia(p.id);
+   body=data?{ok:true,data}:{ok:false,error:'Recurso indisponível'};
+  }else{
+   body={ok:false,error:'Operação não reconhecida'};
+  }
+ }catch(err){body={ok:false,error:'Falha no catálogo'};}
+ return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
+}
 
 function include_(name){return HtmlService.createHtmlOutputFromFile(name).getContent();}
 

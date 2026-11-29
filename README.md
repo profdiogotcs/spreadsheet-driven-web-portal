@@ -1,6 +1,6 @@
 # Spreadsheet-Driven Web Portal
 
-Framework inicial de portais web orientados por planilhas, derivado da arquitetura de uma galeria fotográfica. **v0.1.0 — experimental, ainda não homologada em implantação real.**
+Framework inicial de portais web orientados por planilhas, derivado da arquitetura de uma galeria fotográfica. **v0.2.0 — experimental, ainda não homologada em implantação real.**
 
 Google Sheets atua como CMS; Google Apps Script como servidor; Drive e sites HTTPS como repositórios de recursos. HTML/CSS/JavaScript oferecem uma interface responsiva. Uma instância por catálogo, sem dependências pagas obrigatórias.
 
@@ -19,11 +19,14 @@ Google Sheets atua como CMS; Google Apps Script como servidor; Drive e sites HTT
 5. Abra o URL /exec, teste rascunhos, filtros, links, capas, despublicação. Depois de homologar, edite a implantação existente e selecione acesso anônimo apenas se a política da conta permitir e houver autorização de divulgação. Teste em janela anônima.
 6. Para novas instâncias, repita com outra planilha e outro projeto. Mantenha o URL original ao atualizar versões.
 
+## PWA (opcional)
+A interface instalável pode ser hospedada no GitHub Pages, sem substituir o frontend original. Consulte [guia PWA](docs/pwa.md). A demonstração usa dados fictícios; a API pública exige habilitação explícita, e nunca deve ser usada para catálogos restritos.
+
 ## Administração
 Consulte [modelo do catálogo](docs/catalogo.md) e [segurança e limitações](docs/seguranca.md). Não use esta aplicação como controle de acesso a material confidencial.
 
 ## Testes
-Execute `node --test tests/catalog.test.cjs` na raiz do repositório. Os testes são simulados, não substituem validação real no Google Apps Script.
+Execute `node --test tests/*.test.cjs` na raiz do repositório. Os testes são simulados, não substituem validação real no Google Apps Script.
 
 ## Licença
 Consulte LICENSE. Marcas, dados e materiais de terceiros não são distribuídos neste repositório.
